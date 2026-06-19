@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat App</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Authentication Modal -->
+        <div id="authModal" class="modal active">
+            <div class="modal-content auth-modal">
+                <h1>💬 Chat App</h1>
+                <p>Enter your username to continue</p>
+                <input 
+                    type="text" 
+                    id="usernameInput" 
+                    placeholder="Choose a username" 
+                    maxlength="20"
+                    autocomplete="off"
+                >
+                <button id="joinBtn" class="btn btn-primary">Join Chat</button>
+                <div id="authError" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Main Chat Interface -->
+        <div id="chatApp" class="chat-app hidden">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>💬 Chat</h2>
+                    <button id="menuToggle" class="menu-toggle">☰</button>
+                </div>
+
+                <!-- User Info -->
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <div>
+                        <p class="username" id="currentUsername"></p>
+                        <p class="user-status">
+                            <span class="status-dot"></span>
+                            <span id="onlineCount">0</span> online
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Rooms Section -->
+                <div class="rooms-section">
+                    <div class="rooms-header">
+                        <h3>Rooms</h3>
+                        <button id="newRoomBtn" class="btn-icon" title="Create new room">+</button>
+                    </div>
+                    <div id="roomsList" class="rooms-list">
+                        <!-- Rooms will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Create Room Modal -->
+                <div id="createRoomModal" class="modal">
+                    <div class="modal-content">
+                        <h2>Create New Room</h2>
+                        <input 
+                            type="text" 
+                            id="roomNameInput" 
+                            placeholder="Room name" 
+                            maxlength="30"
+                        >
+                        <input 
+                            type="text" 
+                            id="roomDescInput" 
+                            placeholder="Description (optional)" 
+                            maxlength="100"
+                        >
+                        <div class="modal-buttons">
+                            <button id="createRoomBtn" class="btn btn-primary">Create</button>
+                            <button id="closeRoomModalBtn" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logout -->
+                <button id="logoutBtn" class="btn btn-logout">
+                    ← Logout
+                </button>
+            </aside>
+
+            <!-- Main Chat Area -->
+            <main class="main-chat">
+                <!-- Header -->
+                <div class="chat-header">
+                    <div class="room-info">
+                        <h2 id="currentRoom">General</h2>
+                        <p id="roomDesc"></p>
+                    </div>
+                    <div class="header-actions">
+                        <button id="closeChat" class="btn-icon" title="Close chat">×</button>
+                    </div>
+                </div>
+
+                <!-- Messages Area -->
+                <div id="messagesContainer" class="messages-container">
+                    <div class="welcome-message">
+                        <h3>Welcome to the Chat!</h3>
+                        <p>Start a conversation with others</p>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typingIndicator" class="typing-indicator hidden">
+                    <p id="typingText"></p>
+                    <div class="dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-area">
+                    <form id="messageForm">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="Type a message..." 
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="btn btn-send">Send</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
